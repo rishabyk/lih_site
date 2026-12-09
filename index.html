@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Video</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -46,20 +47,22 @@
     .butterflies {
       position: fixed;
       z-index: 2;
-      width: calc((100vw - var(--stage-w)) / 2 + 2vw + var(--stage-w) * 0.14);
+      --butterflies-w: calc((100vw - var(--stage-w)) / 2 + 25vw + var(--stage-w) * 0.08);
+      --butterflies-offscreen: calc(var(--butterflies-w) * 0.42);
+      width: var(--butterflies-w);
       height: auto;
       pointer-events: none;
       user-select: none;
     }
 
     .butterflies--tl {
-      left: -2vw;
-      top: calc((100dvh - var(--stage-h)) / 2 - var(--stage-h) * 0.06);
+      left: calc(-1 * var(--butterflies-offscreen));
+      top: calc((100dvh - var(--stage-h)) / 2 - var(--stage-h) * 0.10);
     }
 
     .butterflies--br {
-      right: -2vw;
-      bottom: calc((100dvh - var(--stage-h)) / 2 - var(--stage-h) * 0.06);
+      right: calc(-1 * var(--butterflies-offscreen));
+      bottom: calc((100dvh - var(--stage-h)) / 2 - var(--stage-h) * 0.10);
     }
   </style>
 </head>
