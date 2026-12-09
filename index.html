@@ -46,12 +46,20 @@
     .butterflies {
       position: fixed;
       z-index: 2;
-      left: -2vw;
-      top: calc((100dvh - var(--stage-h)) / 2 - var(--stage-h) * 0.06);
       width: calc((100vw - var(--stage-w)) / 2 + 2vw + var(--stage-w) * 0.14);
       height: auto;
       pointer-events: none;
       user-select: none;
+    }
+
+    .butterflies--tl {
+      left: -2vw;
+      top: calc((100dvh - var(--stage-h)) / 2 - var(--stage-h) * 0.06);
+    }
+
+    .butterflies--br {
+      right: -2vw;
+      bottom: calc((100dvh - var(--stage-h)) / 2 - var(--stage-h) * 0.06);
     }
   </style>
 </head>
@@ -65,6 +73,7 @@
       allowfullscreen>
     </iframe>
   </main>
-  <img class="butterflies" src="butterflies.png" alt="">
+  <img class="butterflies butterflies--tl" src="butterflies.png" alt="">
+  <img class="butterflies butterflies--br" src="butterflies-180.png" alt="">
 </body>
 </html>
