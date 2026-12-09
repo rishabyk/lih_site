@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --stage-w: min(78vw, calc(76dvh * 16 / 9));
+      --stage-h: calc(var(--stage-w) * 9 / 16);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    body {
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: url("background.jpg") center / cover no-repeat;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: var(--stage-w);
+      aspect-ratio: 16 / 9;
+    }
+
+    .stage iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .butterflies {
+      position: fixed;
+      z-index: 2;
+      left: -2vw;
+      top: calc((100dvh - var(--stage-h)) / 2 - var(--stage-h) * 0.06);
+      width: calc((100vw - var(--stage-w)) / 2 + 2vw + var(--stage-w) * 0.14);
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <iframe
+      src="https://www.youtube.com/embed/M17suAVuGTU"
+      title="YouTube video player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </main>
+  <img class="butterflies" src="butterflies.png" alt="">
+</body>
+</html>
